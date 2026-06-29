@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Letter Creator</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+.container{
+    width:90%;
+    max-width:700px;
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+h1{
+    text-align:center;
+    color:#2563eb;
+}
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#1d4ed8;
+}
+#output{
+    margin-top:20px;
+    background:#eef4ff;
+    padding:15px;
+    border-radius:10px;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Auto Letter Creator</h1>
+
+<input type="text" id="name" placeholder="Your Name">
+
+<input type="text" id="receiver" placeholder="Receiver Name">
+
+<select id="type">
+<option>Leave Letter</option>
+<option>Application Letter</option>
+<option>Permission Letter</option>
+<option>Complaint Letter</option>
+<option>Apology Letter</option>
+</select>
+
+<textarea id="reason" rows="4" placeholder="Reason"></textarea>
+
+<button onclick="createLetter()">Generate Letter</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function createLetter(){
+
+let name=document.getElementById("name").value;
+let receiver=document.getElementById("receiver").value;
+let type=document.getElementById("type").value;
+let reason=document.getElementById("reason").value;
+
+let body="";
+
+switch(type){
+
+case "Leave Letter":
+body=`To,
+${receiver}
+
+Subject: Leave Request
+
+Dear Sir/Madam,
+
+I respectfully request leave due to ${reason}. Kindly grant me leave.
+
+Thank you.
+
+Yours sincerely,
+${name}`;
+break;
+
+case "Application Letter":
+body=`To,
+${receiver}
+
+Subject: Job Application
+
+Dear Sir/Madam,
+
+I am writing to apply for the position. ${reason}
+
+Thank you for your consideration.
+
+Sincerely,
+${name}`;
+break;
+
+case "Permission Letter":
+body=`To,
+${receiver}
+
+Subject: Permission Request
+
+Dear Sir/Madam,
+
+I kindly request permission for ${reason}. I would be grateful for your approval.
+
+Thank you.
+
+Sincerely,
+${name}`;
+break;
+
+case "Complaint Letter":
+body=`To,
+${receiver}
+
+Subject: Complaint
+
+Dear Sir/Madam,
+
+I wish to lodge a complaint regarding ${reason}. Kindly take necessary action.
+
+Thank you.
+
+Sincerely,
+${name}`;
+break;
+
+case "Apology Letter":
+body=`To,
+${receiver}
+
+Subject: Apology
+
+Dear Sir/Madam,
+
+I sincerely apologize for ${reason}. I regret the inconvenience caused.
+
+Thank you for your understanding.
+
+Yours sincerely,
+${name}`;
+break;
+
+}
+
+document.getElementById("output").innerText=body;
+
+}
+
+</script>
+
+</body>
+</html>
